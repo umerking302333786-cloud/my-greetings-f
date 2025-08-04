@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Independence Day</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #003300, #006600);
+      color: white;
+      overflow-x: hidden;
+      padding-bottom: 150px;
+    }
+
+    .background-flag {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('https://i.pinimg.com/originals/95/d4/3d/95d43df2de3a1cbe41d3b3fc2d1dfb96.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.1;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 100px auto 20px auto;
+      padding: 30px 20px;
+      background-color: rgba(0, 0, 0, 0.7);
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 0 20px #00ff00;
+    }
+
+    .glowing-headline {
+      font-size: 2.5em;
+      color: #fff;
+      text-shadow: 0 0 5px #fff, 0 0 10px #00ff00, 0 0 20px #00ff00;
+      animation: glow 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00ff00; }
+      to { text-shadow: 0 0 20px #00ff00, 0 0 30px #00ff00; }
+    }
+
+    .input-name {
+      padding: 10px;
+      width: 80%;
+      max-width: 300px;
+      border-radius: 25px;
+      border: 2px solid #00ff00;
+      background: #111;
+      color: #fff;
+      margin-top: 20px;
+    }
+
+    .ok-button {
+      margin-top: 10px;
+      padding: 12px 30px;
+      background-color: #00ff00;
+      color: black;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .ok-button:hover {
+      background-color: white;
+      box-shadow: 0 0 10px #00ff00;
+    }
+
+    #shareableLink {
+      margin-top: 20px;
+      background: #222;
+      padding: 10px;
+      border-radius: 5px;
+      font-family: monospace;
+    }
+
+    #shareBtn {
+      display: none;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background-color: #25D366;
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: bold;
+    }
+
+    .firework-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .firework {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      opacity: 1;
+      animation: explode 1.2s forwards;
+    }
+
+    @keyframes explode {
+      0% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(25); opacity: 0; }
+    }
+
+    .ad-banner {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      text-align: center;
+      background: #111;
+      padding: 10px;
+      z-index: 10000;
+    }
+  </style>
+</head>
+<body>
+  <div class="background-flag"></div>
+
+  <div class="container">
+    <h1 id="headline" class="glowing-headline">HAPPY INDEPENDENCE DAY</h1>
+    <p>Enter your name to generate a shareable link:</p>
+    <input type="text" id="nameInput" class="input-name" placeholder="Your Name"/><br/>
+    <button id="generateBtn" class="ok-button">OK</button>
+    <div id="shareableLink"></div>
+    <a id="shareBtn" href="#" target="_blank">Share on WhatsApp</a>
+  </div>
+
+  <div class="firework-container" id="firework-container"></div>
+
+  <div class="ad-banner">
+    <script type="text/javascript">
+      atOptions = {
+        'key' : 'bd5efd887529fb79b90bde8fd81d3827',
+        'format' : 'iframe',
+        'height' : 90,
+        'width' : 728,
+        'params' : {}
+      };
+    </script>
+    <script type="text/javascript" src="//www.highperformanceformat.com/bd5efd887529fb79b90bde8fd81d3827/invoke.js"></script>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const headline = document.getElementById('headline');
+      const nameInput = document.getElementById('nameInput');
+      const generateBtn = document.getElementById('generateBtn');
+      const shareableLinkContainer = document.getElementById('shareableLink');
+      const shareBtn = document.getElementById('shareBtn');
+      const fireworkContainer = document.getElementById('firework-container');
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const fromName = urlParams.get('from');
+      if (fromName) {
+        headline.textContent = `Happy Independence Day from ${decodeURIComponent(fromName)}`;
+      }
+
+      generateBtn.addEventListener('click', () => {
+        const name = nameInput.value.trim();
+        if (name) {
+          const baseUrl = window.location.href.split('?')[0];
+          const shareableLink = `${baseUrl}?from=${encodeURIComponent(name)}`;
+          shareableLinkContainer.innerHTML = `Your shareable link:<br><strong>${shareableLink}</strong>`;
+          const whatsappMessage = `Check out this Independence Day greeting from ${name}! ${shareableLink}`;
+          const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(whatsappMessage)}`;
+          shareBtn.href = whatsappUrl;
+          shareBtn.style.display = 'inline-block';
+        } else {
+          alert('Please enter your name!');
+        }
+      });
+
+      function createFirework() {
+        const firework = document.createElement('div');
+        firework.className = 'firework';
+        const colors = ['#0f0', '#fff', '#ff0'];
+        firework.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        firework.style.left = `${Math.random() * 100}vw`;
+        firework.style.top = `${Math.random() * 100}vh`;
+        fireworkContainer.appendChild(firework);
+        setTimeout(() => firework.remove(), 1200);
+      }
+
+      createFirework();
+      setInterval(createFirework, 3000);
+    });
+  </script>
+</body>
+</html>
